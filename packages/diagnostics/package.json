@@ -1,0 +1,28 @@
+{
+  "name": "@hyperttp/diagnostics",
+  "version": "0.1.0",
+  "description": "Low-overhead runtime performance diagnostics for Hyperttp cores, protocols and transports.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.13.0",
+    "bun": ">=1.2.0",
+    "deno": ">=2.0.0"
+  },
+  "sideEffects": false
+}
